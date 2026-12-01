@@ -24,6 +24,9 @@ test = [
     "sentence-transformers",
     "pytest",
 ]
+lint = [
+    "ruff",
+]
 
 
 [build-system]
