@@ -4,13 +4,12 @@ from collections.abc import Sequence
 from typing import Any
 
 from memlib.llm import LLMClient
+from memlib.prompts import UPDATE_SYSTEM_PROMPT
 from memlib.store import MemoryStore
 from memlib.types import CandidateMemory, MemoryItem, MemoryUpdate, Message
-from memlib.prompts import UPDATE_SYSTEM_PROMPT
 
 
 class MemoryUpdater:
-
     def __init__(
         self,
         llm: LLMClient,

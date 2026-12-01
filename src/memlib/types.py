@@ -35,8 +35,9 @@ class MemoryUpdate:
 class RetrievalDecision:
     needs_graph: bool
     reason: str | None = None
-    # needs_graph = False - candidate memories sufficient, 
+    # needs_graph = False - candidate memories sufficient,
     # needs_graph = True means add additional relationship/entity context
+
 
 @dataclass
 class GraphFact:
@@ -46,4 +47,3 @@ class GraphFact:
     memory_id: str
     user_id: str
     metadata: dict[str, Any] = field(default_factory=dict)
-    

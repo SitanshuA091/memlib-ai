@@ -3,12 +3,11 @@ from collections.abc import Sequence
 from typing import Any
 
 from memlib.llm import LLMClient
-from memlib.types import CandidateMemory, Message
 from memlib.prompts import EXTRACTION_SYSTEM_PROMPT
+from memlib.types import CandidateMemory, Message
 
 
 class MemoryExtractor:
-
     def __init__(self, llm: LLMClient) -> None:
         self.llm = llm
 

@@ -5,7 +5,6 @@ from uuid import uuid4
 import pytest
 from langchain_core.messages import AIMessage
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_ROOT = PROJECT_ROOT / "src"
 
@@ -41,7 +40,9 @@ class ScriptedChatModel:
         self.invocations.append(messages)
 
         if not self.responses:
-            raise AssertionError("ScriptedChatModel received an unexpected invoke call.")
+            raise AssertionError(
+                "ScriptedChatModel received an unexpected invoke call."
+            )
 
         return AIMessage(content=self.responses.pop(0))
 

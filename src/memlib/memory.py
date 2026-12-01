@@ -5,6 +5,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from memlib.extractor import MemoryExtractor
 from memlib.graph_extractor import GraphExtractor
 from memlib.graph_store import GraphStore
+from memlib.llm import LLMClient
 from memlib.retriever import MemoryRetriever
 from memlib.router import MemoryRouter
 from memlib.store import MemoryStore
@@ -12,7 +13,6 @@ from memlib.summarizer import ConversationSummarizer
 from memlib.types import MemoryItem, Message
 from memlib.updater import MemoryUpdater
 from memlib.vector_store import MemoryVectorStore
-from memlib.llm import LLMClient
 
 
 class Memory:
@@ -57,16 +57,10 @@ class Memory:
         )
 
         # Graph functionality is optional.
-        self.router = (
-            MemoryRouter(chat_model)
-            if graph_store is not None
-            else None
-        )
+        self.router = MemoryRouter(chat_model) if graph_store is not None else None
 
         self.graph_extractor = (
-            GraphExtractor(chat_model)
-            if graph_store is not None
-            else None
+            GraphExtractor(chat_model) if graph_store is not None else None
         )
 
     def add(
@@ -176,10 +170,7 @@ class Memory:
 
         graph_context: list[dict] = []
 
-        if (
-            self.graph_store is not None
-            and self.router is not None
-        ):
+        if self.graph_store is not None and self.router is not None:
             decision = self.router.decide(
                 query=query,
                 memories=memories,
@@ -214,17 +205,13 @@ class Memory:
         Remove all global memories belonging to the current user.
         """
 
-        memories = self.store.get_memories(
-            self.user_id
-        )
+        memories = self.store.get_memories(self.user_id)
 
         for memory in memories:
             self.vector_store.delete(memory.id)
 
         if self.graph_store is not None:
-            self.graph_store.clear_user(
-                self.user_id
-            )
+            self.graph_store.clear_user(self.user_id)
 
         for memory in memories:
             self.store.delete_memory(memory.id)
@@ -239,10 +226,7 @@ class Memory:
         if not content:
             return
 
-        memory_type = (
-            decision.memory_type
-            or "fact"
-        )
+        memory_type = decision.memory_type or "fact"
 
         metadata = decision.metadata or {}
 
@@ -302,9 +286,7 @@ class Memory:
 
         # 3. Remove old graph relationships.
         if self.graph_store is not None:
-            self.graph_store.delete_memory(
-                memory_id
-            )
+            self.graph_store.delete_memory(memory_id)
 
         # 4. Re-extract graph representation from new memory.
         memory = MemoryItem(
@@ -324,9 +306,7 @@ class Memory:
         if not decision.memory_id:
             return
 
-        self.delete(
-            decision.memory_id
-        )
+        self.delete(decision.memory_id)
 
     def _sync_graph(
         self,
@@ -339,10 +319,7 @@ class Memory:
         memory store.
         """
 
-        if (
-            self.graph_store is None
-            or self.graph_extractor is None
-        ):
+        if self.graph_store is None or self.graph_extractor is None:
             return
 
         facts = self.graph_extractor.extract(
@@ -351,9 +328,7 @@ class Memory:
         )
 
         for fact in facts:
-            self.graph_store.add_fact(
-                fact
-            )
+            self.graph_store.add_fact(fact)
 
     def _store_messages(
         self,
@@ -399,30 +374,17 @@ class Memory:
         sections: list[str] = []
 
         if memories:
-            memory_lines = [
-                f"- {memory.content}"
-                for memory in memories
-            ]
+            memory_lines = [f"- {memory.content}" for memory in memories]
 
-            sections.append(
-                "Relevant user memories:\n"
-                + "\n".join(memory_lines)
-            )
+            sections.append("Relevant user memories:\n" + "\n".join(memory_lines))
 
         if graph_context:
             graph_lines = [
-                (
-                    f"- {fact['subject']} "
-                    f"--{fact['relation']}--> "
-                    f"{fact['object']}"
-                )
+                (f"- {fact['subject']} --{fact['relation']}--> {fact['object']}")
                 for fact in graph_context
             ]
 
-            sections.append(
-                "Relevant memory relationships:\n"
-                + "\n".join(graph_lines)
-            )
+            sections.append("Relevant memory relationships:\n" + "\n".join(graph_lines))
 
         if not sections:
             return ""

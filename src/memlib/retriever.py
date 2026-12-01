@@ -37,9 +37,7 @@ class MemoryRetriever:
             if not memory_id:
                 continue
 
-            memory = self.store.get_memory(
-                str(memory_id)
-            )
+            memory = self.store.get_memory(str(memory_id))
 
             if memory is not None:
                 memories.append(memory)

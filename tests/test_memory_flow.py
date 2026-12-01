@@ -11,7 +11,6 @@ from memlib.memory import Memory
 from memlib.store import MemoryStore
 from memlib.vector_store import MemoryVectorStore
 
-
 load_dotenv()
 
 
@@ -38,7 +37,7 @@ def main() -> None:
 
     if not neo4j_password:
         raise RuntimeError("NEO4J_PASSWORD is not set.")
-    
+
     if not neo4j_database:
         raise RuntimeError("NEO4J_DATABASE is not set.")
 
@@ -93,17 +92,16 @@ def main() -> None:
     # ---------------------------------------------------------
     # Main memlib interface
     # ---------------------------------------------------------
-    
-    memory = Memory(
-    llm=llm,
-    chat_model=chat_model,
-    user_id=USER_ID,
-    chat_id=CHAT_ID,
-    store=store,
-    vector_store=vector_store,
-    graph_store=graph_store,
-)
 
+    memory = Memory(
+        llm=llm,
+        chat_model=chat_model,
+        user_id=USER_ID,
+        chat_id=CHAT_ID,
+        store=store,
+        vector_store=vector_store,
+        graph_store=graph_store,
+    )
 
     print("Memlib memory-flow test started.")
     print("SQLite + Vector Store + Knowledge Graph enabled.")
@@ -182,10 +180,7 @@ def main() -> None:
 
             if memories:
                 for item in memories:
-                    print(
-                        f"  [{item.id}] "
-                        f"{item.content}"
-                    )
+                    print(f"  [{item.id}] {item.content}")
             else:
                 print("  None")
 

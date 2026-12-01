@@ -1,4 +1,5 @@
 import pytest
+from conftest import ScriptedChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from memlib.llm import LLMClient
@@ -6,9 +7,6 @@ from memlib.memory import Memory
 from memlib.store import MemoryStore
 from memlib.types import Message
 from memlib.vector_store import MemoryVectorStore
-
-from conftest import ScriptedChatModel
-
 
 USER_ID = "pytest-user"
 CHAT_ID = "pytest-chat"
@@ -80,7 +78,9 @@ def test_llm_client_uses_google_genai_compatible_message_format(monkeypatch):
     assert captured["messages"][1].content == "Remember that I prefer Python examples."
 
 
-def test_memory_add_persists_turn_summary_and_canonical_memory(memory, fake_vector_backend):
+def test_memory_add_persists_turn_summary_and_canonical_memory(
+    memory, fake_vector_backend
+):
     memory.add(
         user_message="I prefer concise Python examples.",
         assistant_response="I will keep examples concise.",
@@ -97,8 +97,13 @@ def test_memory_add_persists_turn_summary_and_canonical_memory(memory, fake_vect
         Message(role="user", content="I prefer concise Python examples."),
         Message(role="assistant", content="I will keep examples concise."),
     ]
-    assert memory.store.get_summary(CHAT_ID, USER_ID) == "User likes concise Python examples."
-    assert [item.content for item in memories] == ["User prefers concise Python examples."]
+    assert (
+        memory.store.get_summary(CHAT_ID, USER_ID)
+        == "User likes concise Python examples."
+    )
+    assert [item.content for item in memories] == [
+        "User prefers concise Python examples."
+    ]
 
     stored_document = next(iter(fake_vector_backend.documents_by_id.values()))
     assert stored_document.page_content == "User prefers concise Python examples."

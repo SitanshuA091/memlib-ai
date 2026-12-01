@@ -1,13 +1,12 @@
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from memlib.types import MemoryItem, Message
 
 
 class MemoryStore:
-
     def __init__(self, database: str = "memlib.db") -> None:
         self.connection = sqlite3.connect(database)
         self.connection.row_factory = sqlite3.Row
@@ -62,7 +61,7 @@ class MemoryStore:
     ) -> None:
         """Store conversation messages in chronological order."""
 
-        timestamp = datetime.now(timezone.utc).isoformat()
+        timestamp = datetime.now(UTC).isoformat()
 
         self.connection.executemany(
             """
@@ -123,7 +122,7 @@ class MemoryStore:
     ) -> None:
         """Add a durable global memory."""
 
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
 
         self.connection.execute(
             """
@@ -152,7 +151,7 @@ class MemoryStore:
     ) -> None:
         """Update an existing global memory while preserving its ID."""
 
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
 
         self.connection.execute(
             """
@@ -260,7 +259,7 @@ class MemoryStore:
     ) -> None:
         """Create or replace the persisted summary for a conversation."""
 
-        updated_at = datetime.now(timezone.utc).isoformat()
+        updated_at = datetime.now(UTC).isoformat()
 
         self.connection.execute(
             """

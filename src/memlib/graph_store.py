@@ -1,7 +1,7 @@
-from abc import ABC, abstractmethod
-from typing import Any
 import json
 import re
+from abc import ABC, abstractmethod
+from typing import Any
 
 from neo4j import GraphDatabase
 
@@ -9,7 +9,6 @@ from memlib.types import GraphFact
 
 
 class GraphStore(ABC):
-
     @abstractmethod
     def add_fact(self, fact: GraphFact) -> None:
         raise NotImplementedError
@@ -38,7 +37,6 @@ class GraphStore(ABC):
 
 
 class Neo4jGraphStore(GraphStore):
-
     def __init__(
         self,
         uri: str,
@@ -84,9 +82,7 @@ class Neo4jGraphStore(GraphStore):
             "metadata": json.dumps(fact.metadata or {}),
         }
 
-        with self.driver.session(
-            database=self.database
-        ) as session:
+        with self.driver.session(database=self.database) as session:
             session.run(
                 cypher,
                 parameters,
@@ -108,9 +104,7 @@ class Neo4jGraphStore(GraphStore):
             "memory_id": memory_id,
         }
 
-        with self.driver.session(
-            database=self.database
-        ) as session:
+        with self.driver.session(database=self.database) as session:
             session.run(
                 cypher,
                 parameters,
@@ -162,9 +156,7 @@ class Neo4jGraphStore(GraphStore):
             "limit": limit,
         }
 
-        with self.driver.session(
-            database=self.database
-        ) as session:
+        with self.driver.session(database=self.database) as session:
             result = session.run(
                 cypher,
                 parameters,
@@ -176,9 +168,7 @@ class Neo4jGraphStore(GraphStore):
                     "relation": record["relation"],
                     "object": record["object"],
                     "memory_id": record["memory_id"],
-                    "metadata": self._decode_metadata(
-                        record["metadata"]
-                    ),
+                    "metadata": self._decode_metadata(record["metadata"]),
                 }
                 for record in result
             ]
@@ -199,9 +189,7 @@ class Neo4jGraphStore(GraphStore):
             "user_id": user_id,
         }
 
-        with self.driver.session(
-            database=self.database
-        ) as session:
+        with self.driver.session(database=self.database) as session:
             session.run(
                 cypher,
                 parameters,
@@ -266,9 +254,4 @@ class Neo4jGraphStore(GraphStore):
             "who",
         }
 
-        return [
-            word
-            for word in words
-            if word not in stopwords
-            and len(word) > 1
-        ]
+        return [word for word in words if word not in stopwords and len(word) > 1]

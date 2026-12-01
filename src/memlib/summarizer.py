@@ -32,8 +32,7 @@ class ConversationSummarizer:
         messages: list[Message],
     ) -> str:
         conversation = "\n".join(
-            f"{message.role}: {message.content}"
-            for message in messages
+            f"{message.role}: {message.content}" for message in messages
         )
 
         return (

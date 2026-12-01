@@ -8,17 +8,11 @@ from memlib.types import GraphFact, MemoryItem
 class _ExtractedRelationship(BaseModel):
     """A single relationship extracted by the LLM."""
 
-    subject: str = Field(
-        description="Source entity of the relationship."
-    )
+    subject: str = Field(description="Source entity of the relationship.")
 
-    relation: str = Field(
-        description="Concise uppercase relationship name."
-    )
+    relation: str = Field(description="Concise uppercase relationship name.")
 
-    object: str = Field(
-        description="Target entity of the relationship."
-    )
+    object: str = Field(description="Target entity of the relationship.")
 
 
 class _GraphExtractionOutput(BaseModel):
@@ -34,9 +28,7 @@ class GraphExtractor:
     def __init__(self, llm: BaseChatModel) -> None:
         self.llm = llm
 
-        self.structured_llm = llm.with_structured_output(
-            _GraphExtractionOutput
-        )
+        self.structured_llm = llm.with_structured_output(_GraphExtractionOutput)
 
     def extract(
         self,

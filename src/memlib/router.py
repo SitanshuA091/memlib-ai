@@ -15,20 +15,15 @@ class _RouterOutput(BaseModel):
         )
     )
 
-    reason: str = Field(
-        description="Short explanation for the routing decision."
-    )
+    reason: str = Field(description="Short explanation for the routing decision.")
 
 
 class MemoryRouter:
-
     def __init__(self, llm: BaseChatModel) -> None:
         self.llm = llm
 
         # Provider-independent structured output through LangChain.
-        self.structured_llm = llm.with_structured_output(
-            _RouterOutput
-        )
+        self.structured_llm = llm.with_structured_output(_RouterOutput)
 
     def decide(
         self,
@@ -70,7 +65,4 @@ CANDIDATE MEMORIES:
         if not memories:
             return "No candidate memories were retrieved."
 
-        return "\n".join(
-            f"- [{memory.id}] {memory.content}"
-            for memory in memories
-        )
+        return "\n".join(f"- [{memory.id}] {memory.content}" for memory in memories)
