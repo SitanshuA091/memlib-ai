@@ -4,7 +4,7 @@ A lightweight persistent-memory layer for AI agents and conversational applicati
 
 [![PyPI version](https://img.shields.io/pypi/v/memlib-ai)](https://pypi.org/project/memlib-ai/)
 
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Python:** 3.13+
 
 ## Installation
