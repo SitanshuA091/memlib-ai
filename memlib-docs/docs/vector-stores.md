@@ -23,9 +23,7 @@ Any LangChain `VectorStore` works. Chroma is used in the README examples because
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 chroma = Chroma(
     collection_name="agent_memories",

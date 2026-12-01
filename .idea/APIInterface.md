@@ -15,10 +15,7 @@ A minimal agent-facing API:
 Example intent:
 
 ```python
-memory.add(
-    user_message,
-    assistant_response
-)
+memory.add(user_message, assistant_response)
 ```
 
 ---
@@ -46,9 +43,7 @@ Example intent:
 ```python
 context = memory.get_context(user_query)
 
-messages.append(
-    {"role": "system", "content": context}
-)
+messages.append({"role": "system", "content": context})
 ```
 
 ---

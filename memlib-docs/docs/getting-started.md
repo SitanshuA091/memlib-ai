@@ -46,9 +46,7 @@ from memlib.vector_store import MemoryVectorStore
 chat_model = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 llm = LLMClient(chat_model)
 
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 chroma = Chroma(
     collection_name="agent_memories",

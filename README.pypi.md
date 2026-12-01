@@ -69,9 +69,7 @@ chat_model = ChatGroq(
 
 llm = LLMClient(chat_model)
 
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 chroma = Chroma(
     collection_name="agent_memories",
@@ -125,8 +123,7 @@ For example:
 ```python
 response = llm.complete(
     system_prompt=(
-        "You are a helpful assistant. "
-        "Use persistent user memory when it is relevant."
+        "You are a helpful assistant. Use persistent user memory when it is relevant."
     ),
     user_prompt=(
         f"Persistent memory:\n"
