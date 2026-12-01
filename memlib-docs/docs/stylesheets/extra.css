@@ -1,28 +1,35 @@
-.md-typeset h1:first-of-type {
-  position: relative;
-  margin: -1.2rem -1.2rem 1.5rem -1.2rem;
-  padding: 3rem 1.2rem 2rem 1.2rem;
-  background: radial-gradient(
-    circle at top left,
-    rgba(99, 102, 241, 0.18),
-    transparent 60%
-  );
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+:root > * {
+  --md-primary-fg-color: #090e0f;
+  --md-primary-fg-color--light: #1a2328;
+  --md-primary-fg-color--dark: #090e0f;
+  --md-primary-bg-color: #e8eaed;
+  --md-accent-fg-color: #5b9dff;
+  --md-accent-fg-color--transparent: rgba(91, 157, 255, 0.12);
+  --md-accent-bg-color: #090e0f;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #11131a;
-  --md-default-bg-color--light: #11131a;
-  --md-default-bg-color--lighter: #11131a;
-  --md-default-bg-color--lightest: #11131a;
+  --md-default-bg-color: #090e0f;
+  --md-default-bg-color--light: #0d1316;
+  --md-default-bg-color--lighter: #0d1316;
+  --md-default-bg-color--lightest: #11181c;
+  --md-default-fg-color: #e8eaed;
+  --md-default-fg-color--light: #c3c9cc;
+  --md-default-fg-color--lighter: #8a9196;
+  --md-typeset-a-color: #5b9dff;
+  --md-code-bg-color: #0d1316;
+  --md-code-fg-color: #d8dde0;
+  --md-footer-bg-color: #070b0c;
+  --md-footer-bg-color--dark: #070b0c;
 }
 
-[data-md-color-scheme="slate"] .md-typeset h1:first-of-type {
-  background: radial-gradient(
-    circle at top left,
-    rgba(99, 102, 241, 0.28),
-    transparent 60%
-  );
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #2563eb;
+}
+
+.md-header,
+.md-tabs {
+  background-color: #000000;
 }
 
 body::before {
@@ -32,12 +39,90 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-color: var(--md-default-bg-color);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3Ccircle cx='110' cy='60' r='3'/%3E%3Ccircle cx='190' cy='25' r='3'/%3E%3Ccircle cx='60' cy='130' r='3'/%3E%3Ccircle cx='150' cy='150' r='3'/%3E%3Ccircle cx='20' cy='190' r='3'/%3E%3Ccircle cx='195' cy='190' r='3'/%3E%3Cpath d='M30 30 L110 60 M110 60 L190 25 M110 60 L60 130 M60 130 L150 150 M60 130 L20 190 M150 150 L195 190 M150 150 L190 25'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='2' cy='2' r='1' fill='%238a9196' fill-opacity='0.55'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 220px 220px;
-  opacity: 0.05;
+  background-size: 32px 32px;
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    black 0%,
+    black 35%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    black 0%,
+    black 35%,
+    transparent 75%
+  );
+  opacity: 1;
 }
 
 [data-md-color-scheme="slate"] body::before {
-  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='2' cy='2' r='1' fill='%238a9196' fill-opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+.md-typeset pre > code,
+.md-typeset .highlight {
+  border-radius: 10px;
+}
+
+.md-typeset code {
+  border-radius: 4px;
+}
+
+.md-nav__link,
+.md-typeset a,
+.md-tabs__link,
+.md-search__input {
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__link:focus,
+.md-nav__link:hover {
+  border-radius: 6px;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: rgba(91, 157, 255, 0.08);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(91, 157, 255, 0.35);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.md-content__button {
+  transition: transform 0.15s ease;
+}
+
+.md-content__button:hover {
+  transform: translateY(-1px);
 }
